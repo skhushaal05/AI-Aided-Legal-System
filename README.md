@@ -6,7 +6,7 @@ Setup
         -> run docker-compose services
         following commands inside docker ollama cli
         -> ollama pull nomic-embed-text:latest
-        -> ollama pull llama3.2:1b
+        -> ollama pull artifish/llama3.2-uncensored:latest
 
 Make sure that Docker is running
 
