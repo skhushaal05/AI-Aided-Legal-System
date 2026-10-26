@@ -1,76 +1,80 @@
-import { useState } from "react";
-import LoginDropdown from "../components/LoginDropdown";
 
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import LoginDropdown from "../components/LoginDropdown";
 import vritonaLogo from "../assets/vritona-logo.jpeg";
 
 function Landing({ onLogin }) {
   const [accountOpen, setAccountOpen] = useState(false);
+  const navigate = useNavigate();
 
-  function toggleAccount() {
-    setAccountOpen((previous) => !previous);
+  function handleLogin() {
+    setAccountOpen(false);
+    onLogin?.();
+    navigate("/home", { replace: true });
   }
 
   return (
     <div className="landing-page">
-
-      {/* =====================================================
-          HEADER
-          ===================================================== */}
-
       <header className="landing-header">
-
-        <div className="landing-brand">
+        <Link
+          to="/"
+          className="landing-brand"
+          aria-label="VRITONA home"
+        >
           <img
             src={vritonaLogo}
-            alt="Vritona"
+            alt="VRITONA"
             className="landing-vritona-logo"
           />
-        </div>
+        </Link>
 
-        <button
-          className="account-button"
-          onClick={toggleAccount}
-          aria-label="Open account menu"
-          aria-expanded={accountOpen}
-        >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        <div className="landing-header-actions">
+          <button
+            type="button"
+            className="try-now-button"
+            onClick={() => navigate("/try-now")}
           >
-            <circle cx="12" cy="8" r="3.2" />
-            <path d="M5.5 20c.7-3.4 3-5.2 6.5-5.2s5.8 1.8 6.5 5.2" />
-          </svg>
-        </button>
+            Try Now
+          </button>
 
+          <button
+            type="button"
+            className="account-button"
+            onClick={() => setAccountOpen((open) => !open)}
+            aria-label="Open account menu"
+            aria-expanded={accountOpen}
+            aria-haspopup="true"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="3.2" />
+              <path d="M5.5 20c.7-3.4 3-5.2 6.5-5.2s5.8 1.8 6.5 5.2" />
+            </svg>
+          </button>
+        </div>
       </header>
 
-
-      {/* =====================================================
-          LOGIN / SIGNUP DROPDOWN
-          ===================================================== */}
-
-      <LoginDropdown
-        isOpen={accountOpen}
-        onLogin={onLogin}
-      />
-
-
-      {/* =====================================================
-          MAIN CONTENT
-          ===================================================== */}
+      {accountOpen && (
+        <LoginDropdown
+          isOpen={accountOpen}
+          onLogin={handleLogin}
+        />
+      )}
 
       <main className="landing-main">
-
         <section className="landing-copy">
-
           <p className="eyebrow">
-            WORKPLACE SAFETY & COMPLIANCE
+            WORKPLACE SAFETY &amp; COMPLIANCE
           </p>
 
           <h1>
@@ -82,63 +86,35 @@ function Landing({ onLogin }) {
           </h1>
 
           <p className="landing-description">
-            Vritona helps organizations understand,
-            manage and strengthen their workplace
-            safety practices while making important
-            information easier to access.
+            VRITONA helps organizations understand, manage
+            and strengthen their workplace safety practices
+            while making important information easier to access.
           </p>
 
-          <div className="landing-rule"></div>
+          <div className="landing-rule" />
 
           <p className="landing-note">
             Prevention · Awareness · Accountability
           </p>
-
         </section>
-
-
-        {/* =================================================
-            SIDE GLASS CARD
-            ================================================= */}
 
         <section className="landing-side">
-
-          <p className="side-number">
-            01
-          </p>
-
+          <p className="side-number">01</p>
           <p>
-            Creating workplaces where every person
-            can work with dignity, safety and respect.
+            Creating workplaces where every person can work
+            with dignity, safety and respect.
           </p>
-
         </section>
-
       </main>
 
-
-      {/* =====================================================
-          FOOTER
-          ===================================================== */}
-
       <footer className="landing-footer">
-
-        <span>
-          Workplace safety & awareness platform
-        </span>
+        <span>Workplace safety &amp; awareness platform</span>
 
         <div>
-          <a href="#privacy">
-            Privacy Policy
-          </a>
-
-          <a href="#terms">
-            Terms of Service
-          </a>
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#terms">Terms of Service</a>
         </div>
-
       </footer>
-
     </div>
   );
 }

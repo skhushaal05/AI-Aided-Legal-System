@@ -1,21 +1,33 @@
+
 import { useState } from "react";
 import {
   BrowserRouter,
   Routes,
   Route,
+  Navigate,
+  Outlet,
 } from "react-router-dom";
 
 import "./App.css";
 
 import Landing from "./pages/Landing";
+import TryNow from "./pages/TryNow";
 import Home from "./pages/Home";
-import About from "./pages/About";
-import Products from "./pages/Products";
 import LawChatbot from "./pages/LawChatbot";
 import Complaints from "./pages/Complaints";
 import Status from "./pages/Status";
+import Navbar from "./components/Navbar";
 
-import AuthenticatedLayout from "./components/AuthenticatedLayout";
+function AppLayout({ onLogout }) {
+  return (
+    <div className="authenticated-layout">
+      <Navbar onLogout={onLogout} />
+      <main className="authenticated-content">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
 
 function App() {
   const [loggedIn, setLoggedIn] = useState(false);
@@ -28,58 +40,69 @@ function App() {
     setLoggedIn(false);
   }
 
-  if (!loggedIn) {
-    return <Landing onLogin={handleLogin} />;
-  }
-
   return (
     <BrowserRouter>
       <Routes>
-
         <Route
+          path="/"
           element={
-            <AuthenticatedLayout
-              onLogout={handleLogout}
-            />
+            loggedIn ? (
+              <Navigate to="/home" replace />
+            ) : (
+              <Landing onLogin={handleLogin} />
+            )
           }
-        >
+        />
 
-          {/* Main Pages */}
+        <Route path="/try-now" element={<TryNow />} />
 
+        <Route element={<AppLayout onLogout={handleLogout} />}>
           <Route
-            path="/"
-            element={<Home />}
+            path="/home"
+            element={
+              loggedIn ? (
+                <Home />
+              ) : (
+                <Navigate to="/" replace />
+              )
+            }
           />
-
-          <Route
-            path="/about"
-            element={<About />}
-          />
-
-          <Route
-            path="/products"
-            element={<Products />}
-          />
-
-          {/* Sidebar Pages */}
 
           <Route
             path="/law-chatbot"
-            element={<LawChatbot />}
+            element={
+              loggedIn ? (
+                <LawChatbot />
+              ) : (
+                <Navigate to="/" replace />
+              )
+            }
           />
 
           <Route
             path="/complaints"
-            element={<Complaints />}
+            element={
+              loggedIn ? (
+                <Complaints />
+              ) : (
+                <Navigate to="/" replace />
+              )
+            }
           />
 
           <Route
             path="/status"
-            element={<Status />}
+            element={
+              loggedIn ? (
+                <Status />
+              ) : (
+                <Navigate to="/" replace />
+              )
+            }
           />
-
         </Route>
 
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
