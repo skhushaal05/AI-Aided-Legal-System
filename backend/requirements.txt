@@ -1,7 +1,13 @@
 fastapi==0.143.0
 langchain_ollama==1.1.0
-langgraph==1.2.14
+langgraph==1.2.17
 ollama==0.6.3
-qdrant_client==1.19.1
-sentence_transformers==5.4.1
-pandas
+qdrant_client==1.20.0
+sentence_transformers==6.2.0
+SQLAlchemy==2.1.6
+psycopg2-binary==2.9.13
+pwdlib[argon2]
+PyJWT
+email-validator
+python-dotenv
+alembic
