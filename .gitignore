@@ -1,5 +1,5 @@
 .env
-venv
+.venv
 api/ __pycache__
 __pycache__
 .mypy_cache

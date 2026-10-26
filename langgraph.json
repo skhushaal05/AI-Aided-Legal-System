@@ -1,0 +1,10 @@
+
+{
+  "dependencies": [
+    "./backend/requirements.txt"
+  ],
+  "graphs": {
+    "agent": "./langraph/agent_adapter.py:graph"
+  },
+  "env": ".env"
+}

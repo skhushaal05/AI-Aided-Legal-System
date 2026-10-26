@@ -13,6 +13,7 @@ import json
 import sys
 import typing
 
+import httpx
 import pandas as pd
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_ollama import ChatOllama, OllamaEmbeddings
@@ -32,6 +33,7 @@ OLLAMA_BASE_URL = "http://localhost:11434"
 CHAT_MODEL = "artifish/llama3.2-uncensored:latest" 
 CHAT_MODEL2="artifish/llama3.2-uncensored:latest"
 EMBED_MODEL = "nomic-embed-text"
+timeout = httpx.Timeout(120.0)
 
 QDRANT_HOST = "localhost"
 QDRANT_PORT = 6333
@@ -46,12 +48,14 @@ RETRIEVAL_LIMIT = 5
 llm = ChatOllama(
     model=CHAT_MODEL,
     base_url=OLLAMA_BASE_URL,
+    client_kwargs={"timeout": timeout},
     temperature=0,
 )
 
 llm2 = ChatOllama(
     model=CHAT_MODEL2,
     base_url=OLLAMA_BASE_URL,
+    client_kwargs={"timeout": timeout},
     temperature=0,
     format="json",
 )
@@ -59,6 +63,7 @@ llm2 = ChatOllama(
 embeddings = OllamaEmbeddings(
     model=EMBED_MODEL,
     base_url=OLLAMA_BASE_URL,
+    client_kwargs={"timeout": timeout},
 )
 
 qdrant = QdrantClient(
@@ -296,6 +301,9 @@ def main():
     # Open the text file in write mode
     with open(output_txt_path, "w", encoding="utf-8") as f:
         for i, question in enumerate(questions_list, start=1):
+
+            if i<=243:
+                continue
             question = str(question).strip()
             if not question:
                 continue

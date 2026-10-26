@@ -1,0 +1,88 @@
+
+.law-chat-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 99999;
+  font-family: Arial, sans-serif;
+}
+
+.law-chat-launcher {
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: #102944;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgb(0 0 0 / 20%);
+}
+
+.law-chat-window {
+  position: absolute;
+  right: 0;
+  bottom: 76px;
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  height: 580px;
+  max-height: calc(100dvh - 120px);
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 20%);
+}
+
+.law-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #102944;
+  color: white;
+}
+
+.law-chat-header strong,
+.law-chat-header small {
+  display: block;
+}
+
+.law-chat-header small {
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.law-chat-header button {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.law-chat-frame {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border: none;
+  background: white;
+}
+
+@media (max-width: 480px) {
+  .law-chat-widget {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .law-chat-window {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 84px;
+    width: auto;
+    height: calc(100dvh - 110px);
+  }
+}
