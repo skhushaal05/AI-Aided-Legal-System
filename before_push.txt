@@ -1,1 +1,8 @@
-pip freeze > requirements.txt
+git fetch origin
+if changes are present
+    git stash
+    git pull
+    git stash pop
+    reslove conflicts
+
+and then commit and push
