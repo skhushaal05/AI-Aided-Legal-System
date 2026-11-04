@@ -2312,3 +2312,85 @@ h3 {
     height: 600px;
   }
 }
+
+/* Scroll-linked chatbot animation */
+
+.law-chatbot-slot {
+  position: relative;
+  width: 100%;
+  min-height: 680px;
+  margin-top: 48px;
+}
+
+.law-chatbot-embed {
+  position: relative;
+  width: 100%;
+  height: 680px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(16, 41, 68, 0.12);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(16, 41, 68, 0.06);
+
+  /* Important: no competing CSS transition */
+  transition: none !important;
+}
+
+.law-chatbot-embed-heading {
+  flex-shrink: 0;
+  padding: 24px 28px 12px;
+}
+
+.law-chatbot-iframe {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border: none;
+  background: white;
+}
+
+@media (max-width: 600px) {
+  .law-chatbot-slot {
+    min-height: 740px;
+  }
+
+  .law-chatbot-embed {
+    height: 740px;
+  }
+
+  .law-chatbot-embed-heading {
+    padding: 20px 16px 8px;
+  }
+}
+.law-chatbot-slot {
+  position: relative;
+  width: 100%;
+  min-height: 680px;
+  margin-top: 48px;
+}
+
+.law-chatbot-scroll-space {
+  width: 100%;
+  height: 700px;
+  pointer-events: none;
+}
+
+.law-chatbot-embed {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: white;
+  transition: none !important;
+}
+
+.law-chatbot-iframe {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border: none;
+}
