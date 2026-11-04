@@ -3,5 +3,5 @@
 api/ __pycache__
 __pycache__
 .mypy_cache
-
 frontend/node_modules/
+.langgraph_api
