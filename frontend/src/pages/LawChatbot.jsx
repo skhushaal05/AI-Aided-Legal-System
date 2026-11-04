@@ -110,20 +110,7 @@ function LawChatbot() {
 
         <div className="simple-page-rule"></div>
 
-        {/* Legal information card */}
-        <div className="product-feature">
-          <span>01</span>
-
-          <div>
-            <h3>Legal Information</h3>
-
-            <p>
-              Get accessible information about
-              applicable workplace safety laws
-              and POSH provisions.
-            </p>
-          </div>
-        </div>
+        
 
         {/* Chatbot */}
         <div

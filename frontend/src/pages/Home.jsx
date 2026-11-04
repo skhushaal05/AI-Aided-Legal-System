@@ -32,9 +32,7 @@ function Home() {
 
         <section className="home-side-content">
 
-          <div className="home-number">
-            01
-          </div>
+          
 
           <div className="home-side-text">
             <p>
