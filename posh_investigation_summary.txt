@@ -1,0 +1,65 @@
+1. PURPOSE AND SCOPE
+--------------------
+Draft Factual Summary for Workplace Complaint
+
+2. EXECUTIVE SUMMARY
+--------------------
+Complaint regarding alleged verbal abuse by manager in cafeteria.
+
+3. COMPLAINANT'S ACCOUNT
+------------------------
+"I was in the cafeteria for lunch. my colleagues were there with me and I was eating friedrice for lunch. That's when my manager came and started shouting at me calling me names like bitch and made me feel uncomfortable. he was very rude and I felt unsafe like he was going to beat me physically."
+
+4. RESPONDENT'S ACCOUNT
+-----------------------
+"I went to the cafeteria to scold her as she sent a mail to our client with my permission and with incorrect information making me look like a fool. I don't remember what I said but she was alone in the cafeteria and no one was around, that is why I choose to confront her."
+
+5. INCIDENT TIMELINE
+--------------------
+- In the cafeteria
+- Manager confronted Complainant
+
+6. AREAS OF AGREEMENT
+---------------------
+- Complainant felt uncomfortable
+
+7. DISPUTED OR INCONSISTENT POINTS
+----------------------------------
+- Manager's actions
+- Intent behind Manager's actions
+- Respondent's presence in cafeteria
+- Respondent's knowledge of incorrect information
+
+8. INFORMATION NOT PROVIDED OR NOT INDEPENDENTLY VERIFIED
+---------------------------------------------------------
+- Exact words used by Manager
+- Reason for Respondent's scolding
+- Nature and extent of Respondent's knowledge of incorrect information
+- Manager's permission for sending mail to client
+
+9. EVIDENCE OR RECORDS MENTIONED
+--------------------------------
+- Email sent to client
+
+10. NOTES FOR AUTHORIZED HUMAN REVIEW
+-------------------------------------
+- None identified from the statements provided.
+
+11. RETRIEVED REFERENCE CONTEXT
+-------------------------------
+Title: Complaint of sexual harassment. Prohibition of publication or making known contents of complaint and inquiry proceedings.
+
+12. CONFIDENCE SCORE
+--------------------
+Score breakdown:
+- Completeness: 10/30 — Some incident details are missing
+- Specificity: 5/25 — Lack of detail on exact words used by Manager and Respondent's actions
+- Clarity: 8/20 — Accounts are understandable but may require further clarification
+- Cross-account comparability: 2/15 — Disagreements between accounts regarding Manager's intent and Respondent's knowledge
+- Attribution: 4/10 — Some claims and denials lack clear attribution
+
+Overall rationale: Not provided.
+
+IMPORTANT: This heuristic score reflects only how complete, clear, and comparable the two submitted statements are for preparing this summary. It is NOT a probability that an allegation is true, a credibility score for either person, or a finding of guilt/legal liability. The accounts have not been independently verified. An authorized human/committee must review the full matter and any supporting evidence before reaching findings.
+
+FINAL SUMMARY CONFIDENCE SCORE: 29/100 (Low) — summary quality only, not truthfulness or credibility.
