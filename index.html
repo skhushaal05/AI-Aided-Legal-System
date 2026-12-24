@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VRITONA — Coming Soon</title>
+  <meta name="description" content="VRITONA — From Suraksha to Samadhan. POSH. Simplified. Secured." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309162e'/%3E%3Cpath fill='%23dfb97a' d='M32 10a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm-11 9a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm22 0a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM14 26l-6 12h12l-6-12zm36 0-6 12h12l-6-12zM8 40h12a6 6 0 0 1-12 0zm36 0h12a6 6 0 0 1-12 0zM27 22h10l-5 24-5-24z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #050b18;
+      --navy-900: #09162e;
+      --navy-800: #10254a;
+      --gold-500: #b88b4a;
+      --gold-300: #dfb97a;
+      --bronze-700: #6f4e27;
+      --text-main: #f4f1ea;
+      --text-muted: #b8c2d6;
+      --accent-teal: #2dd4bf;
+      --accent-coral: #fb7185;
+      --accent-violet: #a78bfa;
+      --glass: rgba(9, 22, 46, 0.62);
+      --border: rgba(223, 185, 122, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at 15% 15%, #132a54 0%, var(--navy-950) 55%, #030711 100%);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(95px);
+      opacity: 0.42;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .orb-gold {
+      width: 440px; height: 440px;
+      background: radial-gradient(circle, var(--gold-300), var(--bronze-700));
+      top: -120px; right: -80px;
+    }
+    .orb-teal {
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, var(--accent-teal), transparent 70%);
+      bottom: -90px; left: -60px;
+      animation-delay: -4s;
+    }
+    .orb-violet {
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, var(--accent-violet), var(--accent-coral));
+      top: 42%; left: 55%;
+      opacity: 0.22;
+      animation-delay: -8s;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(-28px, 24px) scale(1.08); }
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+      width: min(1080px, 92vw);
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.24em;
+      font-weight: 600;
+      color: var(--gold-300);
+      text-transform: uppercase;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      padding: 6px;
+      background: rgba(9, 22, 46, 0.85);
+      border: 1px solid var(--border);
+      object-fit: contain;
+    }
+
+    .hero-logo {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 20px;
+      padding: 12px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(16, 37, 74, 0.9), rgba(5, 11, 24, 0.92));
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo svg,
+    .hero-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(184,139,74,0.18), rgba(45,212,191,0.14));
+      color: var(--gold-300);
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      gap: 44px;
+      padding: 36px 0 64px;
+      align-content: center;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-teal), var(--gold-300));
+      box-shadow: 0 0 14px var(--accent-teal);
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(3.2rem, 9vw, 6.2rem);
+      line-height: 0.98;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      background: linear-gradient(120deg, #fff6e5 0%, var(--gold-300) 42%, var(--bronze-700) 78%, var(--accent-teal) 125%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .tagline {
+      font-size: 0.92rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 16px;
+    }
+
+    .lead {
+      font-size: clamp(1.02rem, 2.1vw, 1.22rem);
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin: 0 auto 30px;
+    }
+
+    .cta-link {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--navy-950);
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-500) 65%, #d99b52);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .cta-link:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 24px;
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(10px);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .t1 { background: rgba(223, 185, 122, 0.16); color: var(--gold-300); }
+    .t2 { background: rgba(45, 212, 191, 0.15); color: var(--accent-teal); }
+    .t3 { background: rgba(167, 139, 250, 0.16); color: var(--accent-violet); }
+
+    .card h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .card p { color: var(--text-muted); font-size: 0.94rem; line-height: 1.55; }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 22px 0 34px;
+      border-top: 1px solid rgba(223, 185, 122, 0.16);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: inherit;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-teal"></div>
+    <div class="orb orb-violet"></div>
+  </div>
+
+  <header>
+    <a class="brand" href="#">
+      <!-- Optional: save a cropped PNG as assets/vritona-logo.png in your repo and swap the SVG below -->
+      <img class="logo-mark" src="logo.png" alt="VRITONA logo" />
+        <circle cx="32" cy="13" r="4.5" fill="#dfb97a"/>
+        <circle cx="20" cy="21" r="3.5" fill="#dfb97a"/>
+        <circle cx="44" cy="21" r="3.5" fill="#dfb97a"/>
+        <path fill="#dfb97a" d="M27 25h10l-5 24-5-24zM14 27l-6 12h12l-6-12zm36 0-6 12h12l-6-12z"/>
+        <path fill="#b88b4a" d="M8 41h12a6 6 0 0 1-12 0zm36 0h12a6 6 0 0 1-12 0z"/>
+    </img>
+      <span>VRITONA</span>
+    </a>
+    <div class="pill">Chapter 01 · Launch</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-logo" aria-label="VRITONA Emblem">
+        <img class="logo-mark" src="logo.png" alt="VRITONA logo" />
+          <circle cx="32" cy="13" r="4.5" fill="#dfb97a"/>
+          <circle cx="20" cy="21" r="3.5" fill="#dfb97a"/>
+          <circle cx="44" cy="21" r="3.5" fill="#dfb97a"/>
+          <path fill="#dfb97a" d="M27 25h10l-5 24-5-24zM14 27l-6 12h12l-6-12zm36 0-6 12h12l-6-12z"/>
+          <path fill="#b88b4a" d="M8 41h12a6 6 0 0 1-12 0zm36 0h12a6 6 0 0 1-12 0z"/>
+      </img>
+      </div>
+      <div class="eyebrow"><span class="dot"></span>Coming Soon</div>
+      <h1>VRITONA</h1>
+      <p class="tagline">POSH · Simplified · Secured</p>
+      <p class="lead">
+        Crafted for those who expect precision, protection, and presence. We are preparing our debut release reach out directly for inquiries or launch updates.
+      </p>
+      <a class="cta-link" href="mailto:hello@vritona.com?subject=VRITONA%20Launch%20Inquiry">Contact Us</a>
+    </section>
+
+    <section class="pillars" aria-label="Highlights">
+      <article class="card">
+        <span class="tag t1">Craft</span>
+        <h2>Intentional Form</h2>
+        <p>Every detail is tuned for clarity, speed, and enduring character rather than noise.</p>
+      </article>
+      <article class="card">
+        <span class="tag t2">Protection</span>
+        <h2>POSH &amp; Secured</h2>
+        <p>Transforming compliance from challenge to confidence, built with integrity.</p>
+      </article>
+      <article class="card">
+        <span class="tag t3">Horizon</span>
+        <h2>Built to Evolve</h2>
+        <p>Launching as a focused foundation with room for future editions and collaborations.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> VRITONA. All rights reserved.</span>
+    <a href="mailto:hello@vritona.com">hello@vritona.com</a>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
